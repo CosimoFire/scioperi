@@ -22,7 +22,7 @@
 <body>
 <main class="radar">
   <header>
-    <h1 class="r-title" id="title">Scioperi generali, più frequenti dal 2024</h1>
+    <h1 class="r-title" id="title">Gli scioperi generali</h1>
     <p class="r-sub">Giornate di sciopero generale nazionale effettuate, 2022-2026. La grandezza del cerchio indica quante proclamazioni ci sono state quel giorno</p>
   </header>
 
@@ -35,7 +35,6 @@
     <div class="r-key" id="key" style="margin:0 0 10px"></div>
   </figure>
 
-  <p class="r-chart__sub" id="note" style="margin-top:4px"></p>
 
   <footer class="r-foot">
     <span>Fonte: Commissione di Garanzia Scioperi, calendario scioperi (dati liberati da onData)</span>
@@ -68,7 +67,6 @@
 
     var grandi = {}; anni.forEach(function (y) { grandi[y] = 0; });
     data.forEach(function (d) { if (!d.fut && d.grandi) grandi[d.y]++; });
-    d3.select("#title").text("Scioperi generali, più frequenti dal 2024");
     d3.select("#big-label").text("giornate di sciopero generale nel " + yB + ", " + grandi[yB] +
       " con almeno uno tra Cgil, Cisl, Uil, Usb e Cub. Nel " + y0 + " erano " + f0(tot[y0]) + ", di cui " + grandi[y0] + " con questi sindacati");
     var bigNum = d3.select("#big-num");

@@ -25,7 +25,7 @@
 <body>
 <main class="radar">
   <header>
-    <h1 class="r-title" id="title">Scioperi dei treni quasi dimezzati, ora gli aerei li superano</h1>
+    <h1 class="r-title" id="title">I giorni di sciopero di treni e aerei</h1>
     <p class="r-sub" id="sub">Giorni con almeno uno sciopero effettuato nel trasporto ferroviario e in quello aereo, per anno</p>
   </header>
 
@@ -33,7 +33,6 @@
 
   <figure class="r-chart" id="ln"></figure>
 
-  <p class="r-chart__sub" id="note" style="margin-top:4px"></p>
 
   <footer class="r-foot">
     <span>Fonte: Commissione di Garanzia Scioperi, calendario scioperi (dati liberati da onData)</span>
@@ -79,11 +78,7 @@
         update(); if (redraw) redraw("swap");
       });
 
-    var TIT = { tutti: "Scioperi dei treni quasi dimezzati, ora gli aerei li superano",
-      naz: "Scioperi nazionali dei treni, il picco del 2024 è rientrato",
-      loc: "Scioperi locali dei treni più che dimezzati" };
     function update() {
-      d3.select("#title").text(TIT[mode]);
       d3.select("#sub").text("Giorni con almeno uno sciopero" + ETI[mode] + " effettuato nel trasporto ferroviario e in quello aereo, per anno");
       d3.select("#note").text("Il " + ULTIMO + " arriva al " + d3.utcFormat("%-d dicembre")(d3.utcParse("%Y-%m-%d")(OGGI)) +
         " (punto vuoto): non comprende gli scioperi già proclamati per le settimane successive. " +

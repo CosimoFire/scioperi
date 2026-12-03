@@ -26,7 +26,7 @@
 <body>
 <main class="radar">
   <header>
-    <h1 class="r-title" id="title">Treni o aerei, c'è uno sciopero un giorno ogni nove</h1>
+    <h1 class="r-title" id="title">Gli scioperi di treni e aerei, giorno per giorno</h1>
     <p class="r-sub" id="sub">Giorni con almeno uno sciopero effettuato (nazionale o locale) nel trasporto ferroviario o aereo, 2022-2026</p>
   </header>
 
@@ -41,7 +41,6 @@
     <div class="r-key" id="key" style="margin:0 0 10px"></div>
   </figure>
 
-  <p class="r-chart__sub" id="note" style="margin-top:4px"></p>
 
   <footer class="r-foot">
     <span>Fonte: Commissione di Garanzia Scioperi, calendario scioperi (dati liberati da onData)</span>
@@ -91,9 +90,6 @@
     var cat = function (v) { return !v ? null : v.t && v.a ? "entrambi" : v.t ? "treni" : v.a ? "aerei" : "generale"; };
     compute();
 
-    // ---- Titolo: sempre sul totale ----
-    var ogniTot = Math.round(365 / tot[yB]);
-    d3.select("#title").text("Treni o aerei, c'è uno sciopero un giorno ogni " + ({5:"cinque",6:"sei",7:"sette",8:"otto",9:"nove",10:"dieci",11:"undici",12:"dodici"}[ogniTot] || ogniTot));
 
     // ---- Selettore ----
     var seg = d3.select("#seg");
