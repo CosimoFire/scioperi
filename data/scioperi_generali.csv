@@ -1,0 +1,35 @@
+data;proclamazioni;cgil;grandi_sindacati;sindacati;treni_coinvolti;aerei_coinvolti;esclusioni;giornata_intera
+2022-02-15;1;no;no;Fisi;sì;sì;;no
+2022-03-08;7;no;sì;Cub, Slai Cobas Per Il Sindacato Di classe, Usb, Si Cobas, Cobas, Usi, Sgb;sì;sì;;sì
+2022-04-22;1;no;no;Al Cobas;sì;sì;;no
+2022-05-20;8;no;sì;Usi Cit, Confederazione Cobas, Cub, Sgb, Si Cobas, Cobas, Usi Fondata Nel 1912, Al Cobas, Fao Cobas, Lavoratori Metalmeccanici Organizzati, Sindacato Generale Di Classe, Slaiprolcobas, Sindacato Operai Autorganizzati, Cib Unicobas;sì;sì;;sì
+2022-12-02;3;no;sì;Sindacato Generale Di Classe, Associazione Lavoratori Comitati Di base, Lavoratori Metalmeccanici Organizzati, Sindacato Operai Autorganizzati, Cub, Si Cobas, Usi Cit, Usb, Adl, Cib Unicobas, Cobas Sardegna, Confederazione Cobas, Sgb, Usi Fondata Nel 1912;sì;sì;;sì
+2023-03-08;4;no;sì;Adl Cobas, Usb, Slai Cobas Per Il Sindacato Di classe, Cub;sì;sì;;sì
+2023-04-21;1;no;sì;Cub;no;sì;Cub: esclusi treni;sì
+2023-05-01;1;no;no;Usi Cit;no;no;Usi Cit: esclusi treni e aerei;sì
+2023-05-26;2;no;sì;Fisi, Usb;sì;sì;Usb: esclusi treni e aerei;sì
+2023-10-20;2;no;sì;Adl, Cub, Sgb, Si Cobas, Usi Fondata Nel 1912;sì;sì;;sì
+2024-02-23;2;no;no;Si Cobas, Al Cobas, Lavoratori Metalmeccanici Organizzati, Sindacato Generale Di Classe, Slai Prol Cobas, Sindacato Operai Autorganizzati, Fao Cobas;sì;sì;;no
+2024-03-08;5;no;sì;Usi Cit, Cub, Usi 1912, Usb, Adl Cobas;sì;sì;Usi Cit: esclusi treni e aerei · Usi 1912: esclusi treni e aerei · Usb: esclusi treni e aerei · Adl Cobas: esclusi treni e aerei;sì
+2024-05-01;1;no;no;Usi Cit;no;no;Usi Cit: esclusi treni e aerei;sì
+2024-10-18;1;no;no;Si Cobas;sì;sì;;sì
+2024-11-08;1;no;sì;Usb Lavoro Privato;sì;sì;;no
+2024-11-29;4;sì;sì;Usi 1912, Cub, Sgb, Sial Cobas, Adl Cobas, Clap, Confederazione Cobas, Cgil, Uil;sì;sì;Cub, Sgb: esclusi treni · Sial Cobas, Adl Cobas, Clap, Confederazione Cobas: esclusi treni · Cgil, Uil: esclusi treni;sì
+2024-12-11;1;sì;sì;Cgil, Cisl, Uil;sì;sì;;no
+2024-12-13;1;no;sì;Usb;sì;sì;;sì
+2025-03-08;4;no;sì;Usb, Cub, Usi-Cit, Slai Cobas Per Il Sindacato Di classe;sì;sì;Usi-Cit: esclusi aerei;sì
+2025-04-11;1;no;no;Si Cobas;no;sì;Si Cobas: esclusi treni;no
+2025-05-01;1;no;no;Usi-Cit;sì;sì;;sì
+2025-05-23;1;no;sì;Usb Lavoro Privato;sì;sì;;no
+2025-06-20;2;no;sì;Si Cobas, Sgb, Cub, Usb;sì;sì;;sì
+2025-09-22;2;no;sì;Cub, Adl Varese, Sgb, Usb;sì;sì;;sì
+2025-10-03;7;sì;sì;Sindacato Intercategoriale Cobas, Cobas, Cib Unicobas, Cgil, Cobas Sardegna, Sgb, Cub, Usb;sì;sì;;sì
+2025-11-28;8;no;sì;Usb, Flai Ts, Fi-si, Usi 1912, Adl Cobas, Clap, Confederazione Cobas, Sial Cobas, Cub, Usi, Usi Cit;sì;sì;;sì
+2025-12-12;1;sì;sì;Cgil;sì;sì;;sì
+2026-03-09;5;no;sì;Cobas Lavoro Privato, Usb, Clap, Usi 1912, Slai Cobas Per Il Sindacato Di classe;sì;sì;;sì
+2026-05-01;1;no;no;Usi Cit;sì;sì;;sì
+2026-05-18;1;no;sì;Usb;sì;sì;;sì
+2026-05-29;1;no;sì;Usi Cit, Cub, Sgb, Adl Varese, Si Cobas;sì;sì;;sì
+2026-10-30;3;no;sì;Usb, Adl Cobas, Clap, Confederazione Cobas, Sial Cobas, Cib Unicobas;sì;sì;;sì
+2026-11-20;3;sì;sì;Cib Unicobas, Clap, Confederazione Cobas, Sial Cobas, Cgil;sì;sì;Clap, Confederazione Cobas, Sial Cobas: esclusi treni · Cgil: esclusi treni e aerei;sì
+2026-12-04;2;no;sì;Usi 1912, Cub, Sgb, Adl Varese, Si Cobas, Sbm, Sgc, Unicobas;sì;sì;;sì

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le giornate di sciopero generale – Radar QN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style>
+  .tl-year { font: 600 13px/1 var(--sans); fill: var(--ink); }
+  .tl-count { font: 400 12px/1 var(--sans); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .tl-month { font: 400 11px/1 var(--sans); fill: var(--ink-2); }
+  .tl-dot { cursor: pointer; }
+  .tl-ann { font: 400 12px/1.3 var(--sans); fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  .sw--ring-red { border-radius: 50%; border: 2px solid var(--red); background: var(--bg); }
+</style>
+</head>
+<body>
+<main class="radar">
+  <header>
+    <h1 class="r-title" id="title">Scioperi generali, più frequenti dal 2024</h1>
+    <p class="r-sub">Giornate di sciopero generale nazionale effettuate, 2022-2026. La grandezza del cerchio indica quante proclamazioni ci sono state quel giorno</p>
+  </header>
+
+  <div class="r-big" id="big" aria-hidden="true">
+    <span class="r-big__num" id="big-num">&nbsp;</span>
+    <span class="r-big__label" id="big-label"></span>
+  </div>
+
+  <figure class="r-chart" id="tl">
+    <div class="r-key" id="key" style="margin:0 0 10px"></div>
+  </figure>
+
+  <p class="r-chart__sub" id="note" style="margin-top:4px"></p>
+
+  <footer class="r-foot">
+    <span>Fonte: Commissione di Garanzia Scioperi, calendario scioperi (dati liberati da onData)</span>
+    <span>Elaborazione Radar – QN</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var R = Radar, fmt = R.fmt, f0 = function (v) { return fmt(v, 0); };
+  var OGGI = "2026-12-03";
+  var MESI = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+  var GG = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+  var NUM = {1:"una",2:"due",3:"tre",4:"quattro",5:"cinque",6:"sei",7:"sette",8:"otto",9:"nove",10:"dieci"};
+  var parse = d3.utcParse("%Y-%m-%d");
+
+  R.loadCSV("../data/scioperi_generali.csv").then(function (rows) {
+    var data = rows.map(function (r) {
+      var dt = parse(r.data);
+      return { key: r.data, dt: dt, y: dt.getUTCFullYear(), n: R.num(r.proclamazioni), cgil: r.cgil === "sì",
+        sind: r.sindacati, tc: r.treni_coinvolti === "sì", ac: r.aerei_coinvolti === "sì", escl: r.esclusioni,
+        grandi: r.grandi_sindacati === "sì",
+        intera: r.giornata_intera === "sì", fut: r.data > OGGI };
+    });
+    var anni = d3.range(2022, 2027);
+    var tot = {}; anni.forEach(function (y) { tot[y] = 0; });
+    data.forEach(function (d) { if (!d.fut) tot[d.y]++; });
+    var futuri = data.filter(function (d) { return d.fut; });
+    var yB = 2025, y0 = 2022;
+
+    var grandi = {}; anni.forEach(function (y) { grandi[y] = 0; });
+    data.forEach(function (d) { if (!d.fut && d.grandi) grandi[d.y]++; });
+    d3.select("#title").text("Scioperi generali, più frequenti dal 2024");
+    d3.select("#big-label").text("giornate di sciopero generale nel " + yB + ", " + grandi[yB] +
+      " con almeno uno tra Cgil, Cisl, Uil, Usb e Cub. Nel " + y0 + " erano " + f0(tot[y0]) + ", di cui " + grandi[y0] + " con questi sindacati");
+    var bigNum = d3.select("#big-num");
+    if (R.reduced) bigNum.text(f0(tot[yB]));
+    else { bigNum.text(f0(0)); R.onFirstView(document.getElementById("big"), function () { R.countUp(bigNum, tot[yB], f0, "play"); }); }
+
+    d3.select("#key").html(
+      '<span><i class="sw" style="background:var(--red);border-radius:50%"></i>Con la Cgil</span>' +
+      '<span><i class="sw" style="background:var(--blue);border-radius:50%"></i>Sindacati di base e autonomi</span>' +
+      (futuri.length ? '<span><i class="sw sw--ring"></i>Proclamato, non ancora avvenuto</span>' : ""));
+    d3.select("#note").text("Ogni proclamazione è un sindacato o un gruppo di sindacati che indice lo sciopero; nello stesso giorno possono essercene diverse. " +
+      (futuri.length ? "Il " + futuri.map(function (d) { return d3.utcFormat("%-d ")(d.dt) + ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"][d.dt.getUTCMonth()]; }).join(", ") +
+        " 2026 è già proclamato ma non ancora avvenuto ed è escluso dal conteggio. " : "") +
+      "Molte giornate sono proclamate da piccoli sindacati di base, con adesioni ridotte: il conteggio non misura la partecipazione. Esclusi gli scioperi revocati.");
+
+    var host = document.getElementById("tl");
+    var tip = R.tooltip(host), clear = function () {};
+    R.dismissOutside(host, function () { tip.hide(); clear(); });
+    var maxN = d3.max(data, function (d) { return d.n; });
+    var big = data.slice().sort(function (a, b) { return b.n - a.n || (b.cgil - a.cgil); })[0];
+    var cgilBig = data.filter(function (d) { return d.cgil && d.key !== big.key && !d.fut; }).sort(function (a, b) { return b.n - a.n; })[0];
+
+    R.responsive(host, function (W, phase) {
+      d3.select(host).select("svg").remove();
+      var narrow = R.isNarrow(W);
+      var labW = narrow ? 40 : 48, cntW = narrow ? 0 : 74;
+      var rowH = narrow ? 50 : 60, top = 22;
+      var H = top + anni.length * rowH;
+      var x = d3.scaleUtc().range([labW + 10, W - cntW - 10]);
+      var r = d3.scaleSqrt().domain([1, maxN]).range([narrow ? 3.5 : 4.5, narrow ? 12 : 16]);
+
+      var svg = d3.select(host).append("svg").attr("width", W).attr("height", H).attr("role", "img")
+        .attr("aria-label", "Giornate di sciopero generale per anno: " + anni.map(function (y) { return y + " " + tot[y]; }).join(", "));
+      svg.append("title").text("Timeline degli scioperi generali nazionali, 2022-2026");
+
+      // mesi in alto
+      MESI.forEach(function (m, k) {
+        if (narrow && k % 3) return;
+        x.domain([Date.UTC(2022, 0, 1), Date.UTC(2023, 0, 1)]);
+        svg.append("text").attr("class", "tl-month").attr("x", x(Date.UTC(2022, k, 1))).attr("y", 10).text(m);
+      });
+
+      anni.forEach(function (y, i) {
+        var cy = top + i * rowH + rowH / 2;
+        svg.append("line").attr("x1", labW + 10).attr("x2", W - cntW - 10).attr("y1", cy).attr("y2", cy)
+          .style("stroke", "var(--rule)").style("stroke-width", 1);
+        svg.append("text").attr("class", "tl-year").attr("x", 0).attr("y", cy + (narrow ? -3 : 4)).text(y);
+        if (narrow) svg.append("text").attr("class", "tl-count").attr("x", 0).attr("y", cy + 12).text(tot[y] + " gg");
+        else svg.append("text").attr("class", "tl-count").attr("x", W).attr("text-anchor", "end").attr("y", cy + 4)
+          .text(tot[y] + (tot[y] === 1 ? " giornata" : " giornate"));
+      });
+
+      var pos = function (d) {
+        x.domain([Date.UTC(d.y, 0, 1), Date.UTC(d.y + 1, 0, 1)]);
+        return { cx: x(d.dt), cy: top + (d.y - 2022) * rowH + rowH / 2 };
+      };
+      data.forEach(function (d) { var p = pos(d); d.cx = p.cx; d.cy = p.cy; });
+
+      // annotazioni (massimo due), calcolate dai dati: il primo sciopero generale con la Cgil e quello con più adesioni
+      var cg = data.filter(function (d) { return d.cgil && !d.fut; });
+      var anns = [];
+      if (cg.length) anns.push({ d: cg[0], t: d3.utcFormat("%-d ")(cg[0].dt) + MESI[cg[0].dt.getUTCMonth()] + ": torna la Cgil" });
+      var top1 = cg.slice().sort(function (a, b) { return b.n - a.n; })[0];
+      if (top1 && top1 !== cg[0]) anns.push({ d: top1, t: d3.utcFormat("%-d ")(top1.dt) + MESI[top1.dt.getUTCMonth()] + ": Cgil e altre " + (top1.n - 1) + " proclamazioni" });
+      anns.forEach(function (a, k) {
+        if (narrow && k) return;
+        var d = a.d, rr = r(d.n), ty = d.cy - rowH / 2 + 3;
+        var anchor = d.cx > W * 0.55 ? "end" : "start", dx = anchor === "end" ? 4 : -4;
+        svg.append("line").attr("x1", d.cx).attr("x2", d.cx).attr("y1", d.cy - rr).attr("y2", ty + 2)
+          .style("stroke", "var(--ink-2)").style("stroke-width", 0.75);
+        svg.append("text").attr("class", "tl-ann").attr("x", d.cx + dx).attr("y", ty).attr("text-anchor", anchor).text(a.t);
+      });
+
+      var dots = svg.selectAll("circle.tl-dot").data(data.slice().sort(function (a, b) { return b.n - a.n; }))
+        .join("circle").attr("class", "tl-dot")
+        .attr("cx", function (d) { return d.cx; }).attr("cy", function (d) { return d.cy; })
+        .style("fill", function (d) { return d.fut ? "var(--bg)" : d.cgil ? "var(--red)" : "var(--blue)"; })
+        .style("fill-opacity", function (d) { return d.fut ? 1 : 0.85; })
+        .style("stroke", function (d) { return d.fut ? (d.cgil ? "var(--red)" : "var(--blue)") : "var(--bg)"; })
+        .style("stroke-width", function (d) { return d.fut ? 2 : 1; });
+
+      R.enter(dots, phase,
+        function (s) { s.attr("r", 0); },
+        function (s) { s.attr("r", function (d) { return r(d.n); }); },
+        0);
+
+      function show(e, d) {
+        dots.style("opacity", function (o) { return o === d ? 1 : 0.28; });
+        var rows = [["Proclamazioni", f0(d.n)], ["Durata", d.intera ? "intera giornata" : "parte della giornata"]];
+        rows.push(["Treni", d.tc ? "non esclusi" : "esclusi"]);
+        rows.push(["Aerei", d.ac ? "non esclusi" : "esclusi"]);
+        var note = (d.escl ? "<b>Esclusioni</b> – " + d.escl + "<br>" : "") + d.sind + (d.fut ? "<br><b>Proclamato, non ancora avvenuto</b>" : "");
+        var p = d3.pointer(e, host);
+        tip.show(R.tipHTML({ title: GG[d.dt.getUTCDay()] + " " + d3.utcFormat("%-d ")(d.dt) + MESI[d.dt.getUTCMonth()] + " " + d.y,
+          rows: rows, note: note }), p[0], p[1]);
+      }
+      clear = function () { dots.style("opacity", 1); };
+      dots.on("pointerenter pointerdown", show).on("pointerleave", function (e) {
+        if (e.pointerType === "mouse") { tip.hide(); clear(); }
+      });
+    });
+  }).catch(function (err) { R.fail(document.getElementById("tl"), err); });
+})();
+</script>
+</body>
+</html>

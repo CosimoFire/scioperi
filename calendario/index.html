@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I giorni di sciopero di treni e aerei – Radar QN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style>
+  .cal-year { font: 600 13px/1 var(--sans); fill: var(--ink); }
+  .cal-count { font: 400 12px/1 var(--sans); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .cal-month { font: 400 11px/1 var(--sans); fill: var(--ink-2); }
+  .cal-day { cursor: pointer; }
+  .seg { display: inline-flex; gap: 2px; padding: 2px; margin: 4px 0 2px; border-radius: 6px; background: var(--rule); }
+  .seg button { font: 500 13px/1 var(--sans); color: var(--ink-2); background: transparent; border: 0; border-radius: 4px;
+    padding: 8px 14px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .seg button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .sw--out { background: var(--bg) !important; box-shadow: inset 0 0 0 1.5px var(--ink-2); }
+</style>
+</head>
+<body>
+<main class="radar">
+  <header>
+    <h1 class="r-title" id="title">Treni o aerei, c'è uno sciopero un giorno ogni nove</h1>
+    <p class="r-sub" id="sub">Giorni con almeno uno sciopero effettuato (nazionale o locale) nel trasporto ferroviario o aereo, 2022-2026</p>
+  </header>
+
+  <div class="seg" id="seg" role="group" aria-label="Tipo di sciopero"></div>
+
+  <div class="r-big" id="big" aria-hidden="true">
+    <span class="r-big__num" id="big-num">&nbsp;</span>
+    <span class="r-big__label" id="big-label"></span>
+  </div>
+
+  <figure class="r-chart" id="cal">
+    <div class="r-key" id="key" style="margin:0 0 10px"></div>
+  </figure>
+
+  <p class="r-chart__sub" id="note" style="margin-top:4px"></p>
+
+  <footer class="r-foot">
+    <span>Fonte: Commissione di Garanzia Scioperi, calendario scioperi (dati liberati da onData)</span>
+    <span>Elaborazione Radar – QN</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var R = Radar, fmt = R.fmt;
+  var OGGI = "2026-12-03";          // dopo questa data gli scioperi sono solo annunciati
+  var FINE = "2026-12-31";
+  var C = { treni: "var(--blue-2)", aerei: "var(--blue-4)", entrambi: "var(--red)", vuoto: "var(--rule)", generale: "var(--grey)" };
+  var MESI = ["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"];
+  var GG = ["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
+  var parse = d3.utcParse("%Y-%m-%d"), iso = d3.utcFormat("%Y-%m-%d");
+
+  R.loadCSV("../data/giorni_sciopero_treni_aerei.csv").then(function (rows) {
+    var n = function (x) { return R.num(x) || 0; };
+    var raw = rows.map(function (r) {
+      return { k: r.data, tn: n(r.treni_naz), tl: n(r.treni_loc), an: n(r.aerei_naz), al: n(r.aerei_loc),
+        tnd: r.treni_naz_dove, tld: r.treni_loc_dove, and: r.aerei_naz_dove, ald: r.aerei_loc_dove,
+        gt: r.generale_treni === "sì", ga: r.generale_aerei === "sì", gs: r.generale_sindacati };
+    });
+    var anni = d3.range(2022, 2027);
+    var f0 = function (v) { return fmt(v, 0); };
+    var yB = 2025;
+    var MODI = { tutti: "Tutti", naz: "Nazionali", loc: "Locali" };
+    var ETI = { tutti: "", naz: " nazionale", loc: " locale" };
+    var mode = "tutti", byDay, tot, futuri;
+
+    // Ricalcola giorni e totali per il filtro scelto
+    function compute() {
+      byDay = new Map(); futuri = 0;
+      tot = {}; anni.forEach(function (y) { tot[y] = 0; });
+      raw.forEach(function (r) {
+        var useN = mode !== "loc", useL = mode !== "naz";
+        var v = { tn: useN ? r.tn : 0, tl: useL ? r.tl : 0, an: useN ? r.an : 0, al: useL ? r.al : 0, r: r };
+        v.t = v.tn + v.tl; v.a = v.an + v.al;
+        // sciopero generale che non esclude treni o aerei: mostrato a parte, non conteggiato (è nazionale)
+        v.gen = mode !== "loc" && (r.gt || r.ga);
+        if (!v.t && !v.a) { if (v.gen) byDay.set(r.k, v); return; }
+        byDay.set(r.k, v);
+        if (r.k <= OGGI) tot[+r.k.slice(0, 4)]++; else futuri++;
+      });
+    }
+    var cat = function (v) { return !v ? null : v.t && v.a ? "entrambi" : v.t ? "treni" : v.a ? "aerei" : "generale"; };
+    compute();
+
+    // ---- Titolo: sempre sul totale ----
+    var ogniTot = Math.round(365 / tot[yB]);
+    d3.select("#title").text("Treni o aerei, c'è uno sciopero un giorno ogni " + ({5:"cinque",6:"sei",7:"sette",8:"otto",9:"nove",10:"dieci",11:"undici",12:"dodici"}[ogniTot] || ogniTot));
+
+    // ---- Selettore ----
+    var seg = d3.select("#seg");
+    seg.selectAll("button").data(Object.keys(MODI)).join("button").attr("type", "button")
+      .text(function (k) { return MODI[k]; })
+      .attr("aria-pressed", function (k) { return k === mode; })
+      .on("click", function (e, k) {
+        if (k === mode) return;
+        mode = k; compute();
+        seg.selectAll("button").attr("aria-pressed", function (j) { return j === mode; });
+        updateText(true); tip.hide(); if (redraw) redraw();
+        d3.select("#key-gen").style("display", mode === "loc" ? "none" : null);
+      });
+
+    // ---- Big number, sottotitolo e nota ----
+    var bigNum = d3.select("#big-num"), shown = 0;
+    function updateText(anim) {
+      d3.select("#sub").text("Giorni con almeno uno sciopero" + ETI[mode] + " effettuato nel trasporto ferroviario o aereo, anche di poche ore o di una sola azienda, 2022-2026");
+      d3.select("#big-label").text("giorni con uno sciopero" + ETI[mode] + " di treni o aerei nel " + yB + ". Erano " + f0(tot[2022]) + " nel 2022");
+      var target = tot[yB];
+      if (anim && !R.reduced) {
+        var from = shown;
+        bigNum.interrupt().transition().duration(500).tween("text", function () {
+          var i = d3.interpolateNumber(from, target), node = this;
+          return function (t) { node.textContent = f0(i(t)); };
+        });
+      } else bigNum.text(f0(target));
+      shown = target;
+      d3.select("#note").text((futuri ? "Il 2026 comprende " + (futuri === 1 ? "un giorno" : futuri + " giorni") +
+        " di scioperi già proclamati ma non ancora avvenuti al " + d3.utcFormat("%-d dicembre %Y")(parse(OGGI)) +
+        " (bordo senza riempimento), esclusi dal conteggio. " : "") +
+        "Uno sciopero di 24 ore a cavallo di due giorni (per esempio dalle 21 alle 21) è contato nel giorno in cui cade la maggior parte delle ore. " +
+        "Nazionali: scioperi con ambito nazionale, anche di una sola azienda; locali: regionali, provinciali, di singole aziende e scali. " +
+        (mode === "loc" ? "" : "In grigio i giorni con il solo sciopero generale che non esclude treni o aerei: non sono nel conteggio. ") +
+        "Esclusi gli scioperi revocati.");
+    }
+    if (R.reduced) updateText(false);
+    else {
+      updateText(false); bigNum.text(f0(0)); shown = 0;
+      R.onFirstView(document.getElementById("big"), function () { updateText(true); });
+    }
+    var redraw = null;
+
+    d3.select("#key").html(
+      '<span><i class="sw" style="background:' + C.treni + '"></i>Treni</span>' +
+      '<span><i class="sw" style="background:' + C.aerei + '"></i>Aerei</span>' +
+      '<span><i class="sw" style="background:' + C.entrambi + '"></i>Treni e aerei lo stesso giorno</span>' +
+      '<span id="key-gen"><i class="sw" style="background:' + C.generale + '"></i>Solo sciopero generale</span>' +
+      '<span><i class="sw sw--out"></i>Annunciato, non ancora avvenuto</span>');
+
+
+    var host = document.getElementById("cal");
+    var tip = R.tooltip(host);
+    var clear = function () {};
+    R.dismissOutside(host, function () { tip.hide(); clear(); });
+
+    var lastW = 0;
+    function draw(W, phase) {
+      lastW = W;
+      d3.select(host).select("svg").remove();
+      var narrow = R.isNarrow(W);
+      var labW = narrow ? 40 : 44, cntW = narrow ? 0 : 74;
+      var cell = Math.max(4, Math.floor((W - labW - cntW) / 53 * 10) / 10);
+      var gap = cell >= 9 ? 2 : 1, s = cell - gap;
+      var rowH = cell * 7, yearGap = narrow ? 18 : 22, top = 18;
+      var H = top + anni.length * (rowH + yearGap) - yearGap + (narrow ? 0 : 0);
+
+      var svg = d3.select(host).append("svg").attr("width", W).attr("height", H)
+        .attr("role", "img")
+        .attr("aria-label", "Calendario dei giorni con scioperi di treni o aerei dal 2022 al 2026: " +
+          anni.map(function (y) { return y + " " + tot[y] + " giorni"; }).join(", "));
+      svg.append("title").text("Giorni di sciopero di treni e aerei, 2022-2026");
+
+      var all = [];
+      anni.forEach(function (y, i) {
+        var g = svg.append("g").attr("transform", "translate(" + labW + "," + (top + i * (rowH + yearGap)) + ")");
+        var y0 = Date.UTC(y, 0, 1), off = (new Date(y0).getUTCDay() + 6) % 7;   // lunedì = 0
+        var days = d3.utcDays(new Date(y0), new Date(Date.UTC(y + 1, 0, 1)));
+
+        svg.append("text").attr("class", "cal-year").attr("x", 0)
+          .attr("y", top + i * (rowH + yearGap) + rowH / 2 + (narrow ? -2 : 4)).text(y);
+        if (narrow) svg.append("text").attr("class", "cal-count").attr("x", 0)
+          .attr("y", top + i * (rowH + yearGap) + rowH / 2 + 12).text(tot[y] + " gg");
+        else svg.append("text").attr("class", "cal-count").attr("x", W).attr("text-anchor", "end")
+          .attr("y", top + i * (rowH + yearGap) + rowH / 2 + 4).text(tot[y] + " giorni");
+
+        if (i === 0) MESI.forEach(function (m, k) {
+          var d = (Date.UTC(y, k, 1) - y0) / 864e5, w = Math.floor((d + off) / 7);
+          if (narrow && k % 3) return;
+          g.append("text").attr("class", "cal-month").attr("x", w * cell).attr("y", -6).text(m);
+        });
+
+        days.forEach(function (dt, k) {
+          var key = iso(dt), v = byDay.get(key), c = cat(v);
+          var w = Math.floor((k + off) / 7), dow = (k + off) % 7;
+          all.push({ key: key, v: v, c: c, x: labW + w * cell, y: top + i * (rowH + yearGap) + dow * cell,
+            fut: key > OGGI, g: g, w: w, dow: dow, dt: dt });
+        });
+      });
+
+      var rects = svg.selectAll("rect.cal-day").data(all).join("rect").attr("class", "cal-day")
+        .attr("x", function (d) { return d.x; }).attr("y", function (d) { return d.y; })
+        .attr("width", s).attr("height", s).attr("rx", s > 6 ? 1.5 : 0.8)
+        .style("fill", function (d) { return d.c && !d.fut ? C[d.c] : d.c ? "var(--bg)" : C.vuoto; })
+        .style("stroke", function (d) { return d.c && d.fut ? C[d.c] : "none"; })
+        .style("stroke-width", function (d) { return d.c && d.fut ? 1.2 : 0; })
+        .style("opacity", function (d) { return d.key > FINE ? 0 : 1; });
+
+      R.enter(rects, phase,
+        function (sel) { sel.style("opacity", function (d) { return d.c ? 0 : 1; }); },
+        function (sel) { sel.style("opacity", 1); });
+      if (phase === "play") rects.filter(function (d) { return d.c; }).transition()
+        .delay(function (d) { return (d.dt.getUTCFullYear() - 2022) * 120 + d.w * 6; }).duration(300).style("opacity", 1);
+
+      function show(e, d) {
+        rects.style("opacity", function (o) { return o === d ? 1 : 0.28; });
+        var dd = parse(d.key), tl = GG[dd.getUTCDay()] + " " + d3.utcFormat("%-d ")(dd) + MESI[dd.getUTCMonth()] + " " + dd.getUTCFullYear();
+        var r = [], v = d.v, q = function (x) { return x + (x > 1 ? " scioperi" : " sciopero"); };
+        if (v && v.tn) r.push(["Treni, nazionali", q(v.tn)]);
+        if (v && v.tl) r.push(["Treni, locali", q(v.tl)]);
+        if (v && v.an) r.push(["Aerei, nazionali", q(v.an)]);
+        if (v && v.al) r.push(["Aerei, locali", q(v.al)]);
+        var note = !v ? "Nessuno sciopero" + ETI[mode] + " di treni o aerei" : [
+          v.tn ? "Treni naz.: " + v.r.tnd : "", v.tl ? "Treni locali: " + v.r.tld : "",
+          v.an ? "Aerei naz.: " + v.r.and : "", v.al ? "Aerei locali: " + v.r.ald : ""].filter(Boolean).join("<br>");
+        if (v && !v.t && !v.a) note = "";
+        if (v && v.gen) note = (note ? note + "<br>" : "") + "Sciopero generale" +
+          (v.r.gt && v.r.ga ? "" : v.r.gt ? " (aerei esclusi)" : " (treni esclusi)") + ": " + v.r.gs;
+        if (v && d.fut) note = "Sciopero annunciato, non ancora avvenuto<br>" + note;
+        var p = d3.pointer(e, host);
+        tip.show(R.tipHTML({ title: tl, rows: r, note: note }), p[0], p[1]);
+      }
+      clear = function () { rects.style("opacity", 1); };
+      rects.on("pointerenter pointerdown", show).on("pointerleave", function (e) {
+        if (e.pointerType === "mouse") { tip.hide(); clear(); }
+      });
+    }
+    R.responsive(host, draw);
+    redraw = function () { if (lastW) draw(lastW, "static"); };
+  }).catch(function (err) { R.fail(document.getElementById("cal"), err); });
+})();
+</script>
+</body>
+</html>

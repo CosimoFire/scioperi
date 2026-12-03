@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giorni di sciopero di treni e aerei per anno – Radar QN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style>
+  .seg { display: inline-flex; gap: 2px; padding: 2px; margin: 4px 0 2px; border-radius: 6px; background: var(--rule); }
+  .seg button { font: 500 13px/1 var(--sans); color: var(--ink-2); background: transparent; border: 0; border-radius: 4px;
+    padding: 8px 14px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .seg button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .ln-tick { font: 400 12px/1 var(--sans); fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .ln-lab { font: 600 13px/1.2 var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+  .ln-val { font: 500 12px/1 var(--sans); fill: var(--ink); font-variant-numeric: tabular-nums;
+    paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<main class="radar">
+  <header>
+    <h1 class="r-title" id="title">Scioperi dei treni quasi dimezzati, ora gli aerei li superano</h1>
+    <p class="r-sub" id="sub">Giorni con almeno uno sciopero effettuato nel trasporto ferroviario e in quello aereo, per anno</p>
+  </header>
+
+  <div class="seg" id="seg" role="group" aria-label="Tipo di sciopero"></div>
+
+  <figure class="r-chart" id="ln"></figure>
+
+  <p class="r-chart__sub" id="note" style="margin-top:4px"></p>
+
+  <footer class="r-foot">
+    <span>Fonte: Commissione di Garanzia Scioperi, calendario scioperi (dati liberati da onData)</span>
+    <span>Elaborazione Radar – QN</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var R = Radar, fmt = R.fmt, f0 = function (v) { return fmt(v, 0); };
+  var OGGI = "2026-12-03", ULTIMO = 2026;
+  var MODI = { tutti: "Tutti", naz: "Nazionali", loc: "Locali" };
+  var ETI = { tutti: "", naz: " nazionale", loc: " locale" };
+  var S = { treni: { lab: "Treni", col: "var(--blue)" }, aerei: { lab: "Aerei", col: "var(--grey-dark)" } };
+  var mode = "tutti";
+
+  R.loadCSV("../data/giorni_sciopero_treni_aerei.csv").then(function (rows) {
+    var n = function (x) { return R.num(x) || 0; };
+    var anni = d3.range(2022, ULTIMO + 1);
+
+    function series() {
+      var out = {};
+      ["treni", "aerei"].forEach(function (k) {
+        var c = {}; anni.forEach(function (y) { c[y] = 0; });
+        rows.forEach(function (r) {
+          if (r.data > OGGI) return;
+          var v = (mode !== "loc" ? n(r[k + "_naz"]) : 0) + (mode !== "naz" ? n(r[k + "_loc"]) : 0);
+          if (v) c[+r.data.slice(0, 4)]++;
+        });
+        out[k] = anni.map(function (y) { return { y: y, v: c[y], parz: y === ULTIMO }; });
+      });
+      return out;
+    }
+
+    var seg = d3.select("#seg");
+    seg.selectAll("button").data(Object.keys(MODI)).join("button").attr("type", "button")
+      .text(function (k) { return MODI[k]; })
+      .attr("aria-pressed", function (k) { return k === mode; })
+      .on("click", function (e, k) {
+        if (k === mode) return;
+        mode = k;
+        seg.selectAll("button").attr("aria-pressed", function (j) { return j === mode; });
+        update(); if (redraw) redraw("swap");
+      });
+
+    var TIT = { tutti: "Scioperi dei treni quasi dimezzati, ora gli aerei li superano",
+      naz: "Scioperi nazionali dei treni, il picco del 2024 è rientrato",
+      loc: "Scioperi locali dei treni più che dimezzati" };
+    function update() {
+      d3.select("#title").text(TIT[mode]);
+      d3.select("#sub").text("Giorni con almeno uno sciopero" + ETI[mode] + " effettuato nel trasporto ferroviario e in quello aereo, per anno");
+      d3.select("#note").text("Il " + ULTIMO + " arriva al " + d3.utcFormat("%-d dicembre")(d3.utcParse("%Y-%m-%d")(OGGI)) +
+        " (punto vuoto): non comprende gli scioperi già proclamati per le settimane successive. " +
+        "Un giorno conta una volta sola anche se gli scioperi sono più di uno, anche di poche ore o di una sola azienda. Uno sciopero di 24 ore a cavallo di due giorni è contato nel giorno in cui cade la maggior parte delle ore. Esclusi gli scioperi revocati e quelli generali.");
+    }
+    update();
+
+    var host = document.getElementById("ln");
+    var tip = R.tooltip(host), clear = function () {};
+    R.dismissOutside(host, function () { tip.hide(); clear(); });
+    var lastW = 0, redraw = null, prev = null;
+
+    function draw(W, phase) {
+      lastW = W;
+      var data = series();
+      var narrow = R.isNarrow(W);
+      var m = { top: 20, right: narrow ? 66 : 78, bottom: 28, left: narrow ? 26 : 32 };
+      var h = narrow ? 260 : 320;
+      var x = d3.scaleLinear().domain([anni[0], ULTIMO]).range([m.left, W - m.right]);
+      var maxV = d3.max(["treni", "aerei"], function (k) { return d3.max(data[k], function (d) { return d.v; }); });
+      var y = d3.scaleLinear().domain([0, Math.max(10, maxV)]).nice().range([h - m.bottom, m.top]);
+      var line = d3.line().x(function (d) { return x(d.y); }).y(function (d) { return y(d.v); }).curve(d3.curveMonotoneX);
+
+      d3.select(host).select("svg").remove();
+      var svg = d3.select(host).append("svg").attr("width", W).attr("height", h).attr("role", "img")
+        .attr("aria-label", "Giorni di sciopero" + ETI[mode] + " per anno. Treni: " +
+          data.treni.map(function (d) { return d.y + " " + d.v; }).join(", ") + ". Aerei: " +
+          data.aerei.map(function (d) { return d.y + " " + d.v; }).join(", "));
+      svg.append("title").text("Giorni di sciopero di treni e aerei per anno");
+
+      var ticks = y.ticks(narrow ? 4 : 5);
+      svg.append("g").selectAll("line").data(ticks).join("line")
+        .attr("x1", m.left).attr("x2", W - m.right).attr("y1", y).attr("y2", y)
+        .style("stroke", "var(--rule)").style("stroke-width", 1);
+      svg.append("g").selectAll("text").data(ticks).join("text").attr("class", "ln-tick")
+        .attr("x", 0).attr("y", function (d) { return y(d) - 4; }).text(f0);
+      svg.append("g").selectAll("text").data(anni).join("text").attr("class", "ln-tick")
+        .attr("x", x).attr("y", h - 6).attr("text-anchor", "middle")
+        .text(function (d) { return narrow ? "’" + String(d).slice(2) : d; });
+
+      var all = [];
+      ["aerei", "treni"].forEach(function (k) {
+        var d = data[k], col = S[k].col;
+        var path = svg.append("path").datum(d).attr("d", line)
+          .style("fill", "none").style("stroke", col).style("stroke-width", 2.5);
+        if (phase === "pre" || phase === "play") {
+          var L = path.node().getTotalLength();
+          path.style("stroke-dasharray", L + " " + L).style("stroke-dashoffset", L);
+          if (phase === "play") path.transition().duration(750).ease(d3.easeCubicOut).style("stroke-dashoffset", 0)
+            .on("end", function () { d3.select(this).style("stroke-dasharray", null); });
+        }
+        var g = svg.append("g").selectAll("circle").data(d).join("circle")
+          .attr("cx", function (p) { return x(p.y); }).attr("cy", function (p) { return y(p.v); }).attr("r", 4)
+          .style("fill", function (p) { return p.parz ? "var(--bg)" : col; }).style("stroke", col).style("stroke-width", 2);
+        R.enter(g, phase, function (s) { s.style("opacity", 0); }, function (s) { s.style("opacity", 1); }, 300);
+
+        // valori sul primo e sull'ultimo punto, etichetta diretta a destra
+        var a = d[0], b = d[d.length - 1];
+        svg.append("text").attr("class", "ln-val").attr("x", x(a.y)).attr("y", y(a.v) + (k === "treni" ? -10 : 18))
+          .attr("text-anchor", "middle").text(f0(a.v));
+        svg.append("text").attr("class", "ln-lab").attr("x", x(b.y) + 10).attr("y", y(b.v) + 4)
+          .style("fill", col).text(S[k].lab + " " + f0(b.v));
+        d.forEach(function (p) { all.push({ k: k, p: p }); });
+      });
+      // evita sovrapposizione delle etichette dirette
+      var labs = svg.selectAll(".ln-lab").nodes();
+      if (labs.length === 2) {
+        var y1 = +labs[0].getAttribute("y"), y2 = +labs[1].getAttribute("y");
+        if (Math.abs(y1 - y2) < 16) {
+          var up = y1 < y2 ? 0 : 1, mid = (y1 + y2) / 2;
+          labs[up].setAttribute("y", mid - 8); labs[1 - up].setAttribute("y", mid + 8);
+        }
+      }
+
+      // crosshair verticale che si aggancia all'anno più vicino
+      var cross = svg.append("line").style("stroke", "var(--ink-2)").style("stroke-width", 0.75).style("opacity", 0)
+        .attr("y1", m.top).attr("y2", h - m.bottom);
+      svg.append("rect").attr("x", m.left - 10).attr("y", 0).attr("width", W - m.left - m.right + 20).attr("height", h)
+        .style("fill", "transparent")
+        .on("pointermove pointerdown", function (e) {
+          var px = d3.pointer(e)[0], yr = Math.round(x.invert(px));
+          yr = Math.max(anni[0], Math.min(ULTIMO, yr));
+          cross.attr("x1", x(yr)).attr("x2", x(yr)).style("opacity", 1);
+          var t = data.treni.find(function (d) { return d.y === yr; }), a = data.aerei.find(function (d) { return d.y === yr; });
+          tip.show(R.tipHTML({ title: String(yr) + (yr === ULTIMO ? " (fino al 3 dicembre)" : ""),
+            rows: [["Treni", f0(t.v) + " giorni"], ["Aerei", f0(a.v) + " giorni"]],
+            note: "Giorni con almeno uno sciopero" + ETI[mode] }), x(yr), Math.min(y(t.v), y(a.v)));
+        })
+        .on("pointerleave", function (e) { if (e.pointerType === "mouse") { tip.hide(); clear(); } });
+      clear = function () { cross.style("opacity", 0); };
+    }
+    R.responsive(host, draw);
+    redraw = function () { if (lastW) draw(lastW, "static"); };
+  }).catch(function (err) { R.fail(document.getElementById("ln"), err); });
+})();
+</script>
+</body>
+</html>

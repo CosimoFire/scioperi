@@ -1,0 +1,288 @@
+data;treni_naz;treni_naz_dove;treni_loc;treni_loc_dove;aerei_naz;aerei_naz_dove;aerei_loc;aerei_loc_dove;generale_treni;generale_aerei;generale_sindacati
+2022-01-08;1;Trenitalia;1;Puglia;0;;0;;no;no;
+2022-01-09;0;;1;Liguria;0;;0;;no;no;
+2022-01-18;0;;0;;0;;4;Lombardia · Reggio Di Calabria · Roma;no;no;
+2022-01-21;0;;1;Piemonte;0;;0;;no;no;
+2022-01-30;0;;1;Lombardia;0;;0;;no;no;
+2022-01-31;0;;1;Toscana;0;;0;;no;no;
+2022-02-03;0;;0;;0;;3;Perugia · Lombardia · Firenze;no;no;
+2022-02-05;0;;2;Toscana;0;;0;;no;no;
+2022-02-11;2;Mercitalia Rail;3;Abruzzo · Marche · Umbria;0;;0;;no;no;
+2022-02-15;0;;1;Trentino Alto Adige;0;;0;;sì;sì;Fisi
+2022-02-24;0;;1;Piemonte;0;;0;;no;no;
+2022-02-25;0;;0;;2;Klm Royal Dutch Airlines · Air France;2;Lombardia;no;no;
+2022-03-08;0;;2;Novate Milanese · Lombardia;0;;2;Varese · Lombardia;sì;sì;Cub, Slai Cobas Per Il Sindacato Di classe, Usb, Si Cobas, Cobas, Usi, Sgb
+2022-03-19;0;;1;Messina;0;;0;;no;no;
+2022-03-20;0;;3;Trentino Alto Adige · Liguria;0;;0;;no;no;
+2022-03-23;0;;1;Liguria;0;;0;;no;no;
+2022-03-25;2;Mercitalia Rail;0;;2;Air France · Klm Royal Dutch Airlines;1;Varese;no;no;
+2022-04-11;0;;0;;1;Vueling Airlines;1;Milano;no;no;
+2022-04-22;0;;0;;0;;1;Milano;sì;sì;Al Cobas
+2022-05-06;2;Mercitalia Rail;1;Roma;0;;3;Lombardia · Roma · Varese;no;no;
+2022-05-15;0;;4;Toscana · Lombardia;0;;0;;no;no;
+2022-05-20;0;;0;;0;;0;;sì;sì;Usi Cit, Confederazione Cobas, Cub, Sgb, Si Cobas, Cobas, Usi Fondata Nel 1912, Al Cobas, Fao Cobas, Lavoratori Metalmeccanici Organizzati, Sindacato Generale Di Classe, Slaiprolcobas, Sindacato Operai Autorganizzati, Cib Unicobas
+2022-05-23;0;;0;;0;;1;Pescara;no;no;
+2022-06-05;0;;4;Emilia Romagna · Trentino Alto Adige;0;;0;;no;no;
+2022-06-08;0;;0;;5;Easyjet Airline Limited · Volotea · Alitalia Sai In As · Crewlink Ireland Limited Srl;4;Lombardia · Milano;no;no;
+2022-06-17;0;;1;Milano;0;;1;Varese;no;no;
+2022-06-23;0;;1;Lombardia;0;;0;;no;no;
+2022-06-24;0;;0;;0;;1;Napoli;no;no;
+2022-06-25;0;;0;;3;Volotea · Crewlink Ireland Limited Srl · Easyjet Airline Limited;3;Venezia · Firenze;no;no;
+2022-07-05;0;;0;;0;;1;Varese;no;no;
+2022-07-08;0;;1;Lombardia;0;;0;;no;no;
+2022-07-10;0;;4;Emilia Romagna · Lombardia · Toscana;0;;0;;no;no;
+2022-07-16;2;Mercitalia Rail;0;;0;;0;;no;no;
+2022-07-17;0;;1;Liguria;11;Aziende Dei Servizi Aeroportuali Di Handling · Aziende Del Trasporto Aereo E Delle Attività Aeroportuali · Enav · Easyjet Airline Limited …;19;Torino · Brindisi · Firenze · Bologna …;no;no;
+2022-07-19;0;;1;Lombardia;0;;0;;no;no;
+2022-07-22;0;;3;Marche · Calabria;0;;0;;no;no;
+2022-07-24;0;;2;Lombardia · Trentino Alto Adige;0;;0;;no;no;
+2022-09-04;0;;1;Marche;0;;0;;no;no;
+2022-09-06;0;;0;;0;;1;Varese;no;no;
+2022-09-09;2;Italo - Ntv;0;;0;;0;;no;no;
+2022-09-12;0;;0;;3;Aziende Del Trasporto Aereo E Delle Attività Aeroportuali · Aziende Dei Servizi Aeroportuali Di Handling · Comparto Aereo;2;Milano · Venezia;no;no;
+2022-09-18;0;;2;Emilia Romagna;0;;0;;no;no;
+2022-09-19;0;;1;Calabria;0;;0;;no;no;
+2022-09-29;0;;0;;0;;1;Bergamo;no;no;
+2022-10-01;0;;0;;6;Crewlink Ireland Limited Srl · Easyjet Airline Limited · Vueling Airlines · Volotea …;2;Napoli · Venezia;no;no;
+2022-10-04;0;;1;Vicenza;0;;0;;no;no;
+2022-10-07;2;Mercitalia Rail;0;;0;;0;;no;no;
+2022-10-09;0;;3;Milano · Lombardia;0;;0;;no;no;
+2022-10-11;0;;1;Bari;0;;0;;no;no;
+2022-10-16;0;;2;Emilia Romagna;0;;0;;no;no;
+2022-10-21;0;;1;Friuli Venezia Giulia;8;Easyjet Airline Limited · Vueling Airlines · Aziende Del Trasporto Aereo E Delle Attività Aeroportuali · Aziende Dei Servizi Aeroportuali Di Handling …;22;Brindisi · Varese · Venezia · Padova …;no;no;
+2022-11-07;0;;0;;0;;1;Bergamo;no;no;
+2022-11-08;0;;2;Calabria;0;;1;Milano;no;no;
+2022-11-11;0;;2;Friuli Venezia Giulia;2;Vueling Airlines;0;;no;no;
+2022-11-15;0;;1;Vicenza;0;;0;;no;no;
+2022-11-18;0;;1;Friuli Venezia Giulia;0;;1;Varese;no;no;
+2022-12-02;2;Aziende Del Comparto Ferroviario · Mercitalia Rail;0;;3;Vueling Airlines · Aziende Dei Servizi Aeroportuali Di Handling;1;Milano;sì;sì;Sindacato Generale Di Classe, Associazione Lavoratori Comitati Di base, Lavoratori Metalmeccanici Organizzati, Sindacato Operai Autorganizzati, Cub, Si Cobas, Usi Cit, Usb, Adl, Cib Unicobas, Cobas Sardegna, Confederazione Cobas, Sgb, Usi Fondata Nel 1912
+2022-12-13;0;;1;Marche;1;Easyjet Airline Limited;1;Verona;no;no;
+2022-12-16;1;Italo - Ntv;6;Calabria · Toscana · Liguria · Roma …;0;;0;;no;no;
+2023-01-08;0;;4;Emilia Romagna · Marche · Liguria;0;;1;Varese;no;no;
+2023-01-09;0;;0;;0;;1;Milano;no;no;
+2023-01-13;0;;3;Toscana · Friuli Venezia Giulia;0;;0;;no;no;
+2023-01-17;1;Mercitalia Rail;0;;0;;0;;no;no;
+2023-01-27;0;;1;Rimini;2;Poste Air Cargo · Comparto Aereo;2;Milano;no;no;
+2023-02-03;0;;1;Campania;0;;0;;no;no;
+2023-02-06;0;;1;Calabria;0;;0;;no;no;
+2023-02-08;0;;1;Piemonte;0;;0;;no;no;
+2023-02-09;0;;0;;0;;2;Varese;no;no;
+2023-02-12;0;;1;Emilia Romagna;0;;1;Perugia;no;no;
+2023-02-20;0;;3;Lombardia;0;;0;;no;no;
+2023-02-28;0;;0;;1;Volotea;1;Reggio Di Calabria;no;no;
+2023-03-03;0;;0;;1;Poste Air Cargo;0;;no;no;
+2023-03-08;0;;0;;0;;0;;sì;sì;Adl Cobas, Usb, Slai Cobas Per Il Sindacato Di classe, Cub
+2023-03-16;0;;1;Toscana;0;;0;;no;no;
+2023-03-17;0;;0;;4;Aziende Dei Servizi Aeroportuali Di Handling · Aviation Services · Air Dolomiti · Comparto Aereo;5;Fiumicino · Catania · Pisa · Milano;no;no;
+2023-03-19;0;;1;Lombardia;0;;0;;no;no;
+2023-03-24;0;;2;Emilia Romagna;0;;0;;no;no;
+2023-04-01;2;Mercitalia Rail;0;;0;;0;;no;no;
+2023-04-02;0;;0;;3;Enav;4;Roma · Bergamo · Napoli · Bologna;no;no;
+2023-04-14;4;Trenitalia;4;Toscana · Foggia · Trentino Alto Adige;0;;0;;no;no;
+2023-04-21;0;;0;;0;;0;;no;sì;Cub
+2023-05-01;0;;0;;0;;0;;no;no;Usi Cit
+2023-05-03;0;;0;;2;Air Dolomiti · Vueling Airlines;2;Genova · Roma;no;no;
+2023-05-14;1;Italo - Ntv;0;;0;;0;;no;no;
+2023-05-19;0;;0;;3;Aziende Del Trasporto Aereo E Delle Attività Aeroportuali · Comparto Aereo · Aziende Dei Servizi Aeroportuali Di Handling;5;Roma · Fiumicino · Varese · Genova …;no;no;
+2023-05-26;0;;0;;0;;0;;sì;sì;Fisi, Usb
+2023-06-04;0;;0;;8;Aziende Di Handling · Emirates · American Airlines · Aziende Del Trasporto Aereo E Delle Attività Aeroportuali …;6;Palermo · Fiumicino · Roma · Bergamo …;no;no;
+2023-06-09;2;Mercitalia Rail;1;Foggia;0;;0;;no;no;
+2023-06-11;0;;2;Trentino Alto Adige;0;;0;;no;no;
+2023-06-17;0;;1;Abruzzo;0;;0;;no;no;
+2023-06-18;0;;0;;0;;1;Varese;no;no;
+2023-06-20;0;;0;;3;Aziende Del Trasporto Aereo E Delle Attività Aeroportuali · Aziende Dei Servizi Aeroportuali Di Handling · Comparto Aereo;6;Alghero · Varese · Roma · Firenze …;no;no;
+2023-06-23;0;;1;Lombardia;0;;0;;no;no;
+2023-07-13;3;Trenitalia · Italo - Ntv;1;Abruzzo;0;;0;;no;no;
+2023-07-15;0;;0;;6;Aziende Del Trasporto Aereo E Delle Attività Aeroportuali · Vueling Airlines · Aziende Dei Servizi Aeroportuali Di Handling · Comparto Aereo …;5;Genova · Firenze · Cagliari · Napoli …;no;no;
+2023-07-17;0;;0;;1;Poste Air Cargo;0;;no;no;
+2023-07-21;2;Mercitalia Rail;0;;0;;0;;no;no;
+2023-07-24;0;;1;Liguria;0;;0;;no;no;
+2023-09-01;2;Aziende Del Comparto Ferroviario · Rfi;0;;0;;0;;no;no;
+2023-09-06;0;;1;Lombardia;0;;0;;no;no;
+2023-09-08;0;;0;;3;Aziende Dei Servizi Aeroportuali Di Handling · Aziende Del Trasporto Aereo E Delle Attività Aeroportuali · Comparto Aereo;3;Verona · Varese · Cagliari;no;no;
+2023-09-18;0;;0;;0;;1;Bologna;no;no;
+2023-09-27;0;;0;;1;Poste Air Cargo;0;;no;no;
+2023-09-29;0;;1;Calabria;6;Easyjet Airline Limited · Aziende Di Handling · Gate Gourmet Italia · Comparto Aereo;0;;no;no;
+2023-10-20;0;;0;;0;;0;;sì;sì;Adl, Cub, Sgb, Si Cobas, Usi Fondata Nel 1912
+2023-11-06;0;;0;;2;Easyjet Airline Limited;0;;no;no;
+2023-11-09;0;;1;Liguria;0;;0;;no;no;
+2023-11-24;0;;1;Piemonte;2;Settore Handlers · Aziende Dei Servizi Aeroportuali Di Handling;1;Fiumicino;no;no;
+2023-11-29;0;;1;Campania;0;;0;;no;no;
+2023-11-30;1;Gruppo Ferrovie Dello Stato;0;;0;;0;;no;no;
+2023-12-01;1;Gruppo Fsi;0;;0;;0;;no;no;
+2023-12-07;0;;1;Trieste;0;;0;;no;no;
+2023-12-11;0;;1;Milano;0;;0;;no;no;
+2023-12-14;0;;1;Lombardia;0;;0;;no;no;
+2023-12-17;0;;0;;0;;22;Varese · Milano · Brindisi;no;no;
+2024-01-08;0;;0;;0;;4;Milano · Fiumicino · Firenze;no;no;
+2024-01-09;0;;1;Trieste;0;;0;;no;no;
+2024-01-19;0;;0;;0;;1;Venezia;no;no;
+2024-01-24;0;;0;;0;;3;Brindisi · Verona · Bologna;no;no;
+2024-02-09;0;;0;;4;Comparto Aereo · Air Dolomiti · Assohandlers;15;Milano · Varese;no;no;
+2024-02-12;4;Aziende Che Svolgono Attivita Ferroviaria · Cargo · Gruppo Fsi;0;;0;;0;;no;no;
+2024-02-23;0;;0;;0;;0;;sì;sì;Si Cobas, Al Cobas, Lavoratori Metalmeccanici Organizzati, Sindacato Generale Di Classe, Slai Prol Cobas, Sindacato Operai Autorganizzati, Fao Cobas
+2024-02-29;0;;1;Torre Del Greco;0;;0;;no;no;
+2024-03-08;0;;0;;0;;0;;sì;sì;Usi Cit, Cub, Usi 1912, Usb, Adl Cobas
+2024-03-13;2;Rfi;0;;0;;0;;no;no;
+2024-03-23;0;;0;;1;Air Dolomiti;5;Bergamo · Venezia · Milano · Firenze;no;no;
+2024-03-24;3;Aziende Che Svolgono Attivita Ferroviaria · Gruppo Fsi;0;;0;;0;;no;no;
+2024-04-08;0;;0;;1;Air Dolomiti;3;Bergamo · Brindisi · Bari;no;no;
+2024-04-12;0;;1;Campania;0;;0;;no;no;
+2024-04-22;0;;4;Piemonte · Veneto · Lombardia;0;;0;;no;no;
+2024-05-01;0;;0;;0;;0;;no;no;Usi Cit
+2024-05-03;4;Rfi;2;Verona · Trentino Alto Adige;0;;0;;no;no;
+2024-05-05;1;Gruppo Fsi;0;;0;;0;;no;no;
+2024-05-10;0;;1;Napoli;0;;0;;no;no;
+2024-05-12;0;;0;;0;;2;Verona · Milano;no;no;
+2024-05-16;1;Aziende Che Svolgono Attivita Ferroviaria;0;;0;;0;;no;no;
+2024-05-17;2;Aziende Che Svolgono Attivita Ferroviaria · Mercitalia Rail;0;;0;;0;;no;no;
+2024-05-18;1;Aziende Che Svolgono Attivita Ferroviaria;0;;0;;0;;no;no;
+2024-05-19;1;Aziende Che Svolgono Attivita Ferroviaria;0;;0;;0;;no;no;
+2024-05-20;1;Aziende Che Svolgono Attivita Ferroviaria;0;;0;;0;;no;no;
+2024-05-28;0;;0;;3;Airport Handling · Air Dolomiti · Wizz Air Malta Ltd;7;Milano · Verona · Venezia · Lamezia Terme;no;no;
+2024-06-03;3;Rfi;10;Firenze · Marche · Abruzzo · Pescara …;0;;0;;no;no;
+2024-06-04;0;;2;Verona · Trentino Alto Adige;0;;0;;no;no;
+2024-06-07;1;Rfi;0;;0;;0;;no;no;
+2024-06-15;0;;0;;0;;1;Bologna;no;no;
+2024-06-16;1;Gruppo Fsi;2;Campania · Lombardia;0;;0;;no;no;
+2024-06-19;0;;1;Liguria;0;;0;;no;no;
+2024-07-05;0;;0;;3;Airport Handling · Sea Spa · Enav;4;Venezia · Fiumicino · Bologna;no;no;
+2024-07-07;3;Aziende Che Svolgono Attivita Ferroviaria · Rfi;0;;0;;0;;no;no;
+2024-07-12;0;;1;Torre Del Greco;0;;0;;no;no;
+2024-07-18;0;;5;Firenze · Abruzzo · Marche · Bologna;0;;0;;no;no;
+2024-07-19;0;;2;Trentino Alto Adige;0;;0;;no;no;
+2024-07-21;0;;1;Campania;0;;4;Cagliari · Bologna · Bergamo;no;no;
+2024-07-23;0;;1;Emilia Romagna;0;;0;;no;no;
+2024-07-24;0;;1;Calabria;0;;0;;no;no;
+2024-07-26;0;;1;Bologna;0;;0;;no;no;
+2024-09-06;2;Rfi;0;;0;;0;;no;no;
+2024-09-07;0;;0;;3;Ita Airways · Ags Handling · Wizz Air Malta Ltd;7;Firenze · Roma · Varese · Olbia …;no;no;
+2024-09-08;2;Ferservizi · Gruppo Fsi;0;;0;;0;;no;no;
+2024-09-20;0;;2;Bologna;0;;0;;no;no;
+2024-09-24;0;;1;Emilia Romagna;4;Wizz Air Malta Ltd · Airport Global Services · Airport Handling · Sea;8;Bologna · Bergamo · Varese · Venezia …;no;no;
+2024-09-30;0;;1;Lombardia;0;;0;;no;no;
+2024-10-01;0;;0;;0;;1;Milano;no;no;
+2024-10-08;0;;1;Bologna;0;;0;;no;no;
+2024-10-09;3;Rfi;0;;0;;0;;no;no;
+2024-10-11;0;;0;;1;Techno Sky;5;Milano · Palermo · Bari · Pisa;no;no;
+2024-10-13;1;Aziende Che Svolgono Attivita Ferroviaria;2;Piemonte;0;;0;;no;no;
+2024-10-18;0;;0;;0;;0;;sì;sì;Si Cobas
+2024-10-23;0;;2;Emilia Romagna;0;;0;;no;no;
+2024-10-27;0;;0;;1;Sky Alps;2;Pisa · Olbia;no;no;
+2024-10-28;0;;1;Piemonte;0;;0;;no;no;
+2024-11-05;3;Fs Security · Aziende Che Svolgono Attivita Ferroviaria;1;Toscana;0;;0;;no;no;
+2024-11-08;0;;0;;0;;0;;sì;sì;Usb Lavoro Privato
+2024-11-10;0;;1;Campania;0;;0;;no;no;
+2024-11-12;0;;0;;0;;8;Pisa · Catania · Fiumicino · Bologna …;no;no;
+2024-11-13;3;Rfi;0;;0;;0;;no;no;
+2024-11-24;1;Aziende Che Svolgono Attivita Ferroviaria;1;Piemonte;0;;0;;no;no;
+2024-11-29;0;;0;;2;Sea · Wizz Air Malta Ltd;3;Pisa · Venezia · Milano;sì;sì;Usi 1912, Cub, Sgb, Sial Cobas, Adl Cobas, Clap, Confederazione Cobas, Cgil, Uil
+2024-12-09;0;;4;Emilia Romagna;0;;0;;no;no;
+2024-12-11;0;;0;;0;;0;;sì;sì;Cgil, Cisl, Uil
+2024-12-13;1;Aziende Del Comparto Ferroviario Merci E Viaggiatori;1;Emilia Romagna;0;;0;;sì;sì;Usb
+2024-12-15;0;;0;;1;Assohandlers;3;Varese · Pisa · Catania;no;no;
+2025-01-10;3;Rfi;0;;1;Sea Spa;4;Pisa · Venezia · Milano;no;no;
+2025-01-12;0;;2;Firenze · Abruzzo;0;;0;;no;no;
+2025-01-26;3;Aziende Che Svolgono Attivita Ferroviaria;0;;0;;0;;no;no;
+2025-02-05;0;;1;Lombardia;1;Assohandlers;2;Milano;no;no;
+2025-02-08;0;;1;Sardegna;0;;0;;no;no;
+2025-02-09;0;;2;Piemonte;0;;0;;no;no;
+2025-02-15;0;;1;Trentino Alto Adige;0;;0;;no;no;
+2025-02-24;0;;0;;3;Easyjet Airline Limited · Aeroitalia;0;;no;no;
+2025-02-28;0;;0;;0;;2;Venezia · Palermo;no;no;
+2025-03-08;0;;0;;0;;0;;sì;sì;Usb, Cub, Usi-Cit, Slai Cobas Per Il Sindacato Di classe
+2025-03-18;0;;0;;0;;1;Milano;no;no;
+2025-03-19;1;Gruppo Ferrovie Dello Stato;0;;0;;0;;no;no;
+2025-03-24;0;;0;;3;Assohandlers · Easyjet Airline Limited;0;;no;no;
+2025-04-09;0;;0;;1;Easyjet Airline Limited;2;Palermo · Varese;no;no;
+2025-04-11;1;Aziende Che Svolgono Attivita Ferroviaria;1;Piemonte;0;;0;;no;sì;Si Cobas
+2025-04-18;0;;0;;0;;1;Napoli;no;no;
+2025-05-01;0;;0;;0;;0;;sì;sì;Usi-Cit
+2025-05-06;2;Aziende Che Svolgono Attivita Ferroviaria · Fsi;2;Liguria;0;;0;;no;no;
+2025-05-09;0;;0;;1;Assohandlers;2;Venezia · Milano;no;no;
+2025-05-23;3;Aziende Che Svolgono Attivita Ferroviaria · Gruppo Fsi;0;;0;;0;;sì;sì;Usb Lavoro Privato
+2025-05-28;0;;0;;1;Easyjet Airline Limited;4;Milano;no;no;
+2025-06-03;3;Rfi;0;;0;;0;;no;no;
+2025-06-16;0;;1;Lombardia;0;;0;;no;no;
+2025-06-20;0;;0;;0;;0;;sì;sì;Si Cobas, Sgb, Cub, Usb
+2025-07-06;0;;0;;0;;1;Roma;no;no;
+2025-07-08;3;Gruppo Fsi · Aziende Che Svolgono Attivita Ferroviaria;0;;0;;0;;no;no;
+2025-07-10;0;;0;;2;Easyjet Airline Limited · Assohandlers;10;Toscana · Varese · Milano · Napoli …;no;no;
+2025-07-20;0;;1;Milano;0;;0;;no;no;
+2025-07-26;0;;0;;3;Assohandlers · Comparto Aereo · Volotea;4;Milano · Roma;no;no;
+2025-08-01;0;;0;;0;;1;Puglia;no;no;
+2025-09-05;3;Gruppo Fsi · Aziende Che Svolgono Attivita Ferroviaria;1;Trentino Alto Adige;0;;0;;no;no;
+2025-09-06;0;;0;;4;Wizz Air Malta Ltd · Volotea · Aziende Del Settore · Easyjet Airline Limited;7;Milano · Firenze · Roma · Catania …;no;no;
+2025-09-15;0;;1;Calabria;0;;0;;no;no;
+2025-09-22;0;;0;;0;;0;;sì;sì;Cub, Adl Varese, Sgb, Usb
+2025-09-26;0;;0;;4;Wizz Air Malta Ltd · Volotea · Assohandlers · Comparto Aereo;11;Milano · Varese · Roma · Venezia …;no;no;
+2025-10-03;0;;0;;0;;0;;sì;sì;Sindacato Intercategoriale Cobas, Cobas, Cib Unicobas, Cgil, Cobas Sardegna, Sgb, Cub, Usb
+2025-10-13;0;;0;;0;;1;Roma;no;no;
+2025-10-21;2;Rfi;0;;0;;0;;no;no;
+2025-10-29;0;;0;;4;Vueling Airlines · Air France;8;Milano;no;no;
+2025-11-14;0;;0;;2;Volotea · Easyjet Airline Limited;0;;no;no;
+2025-11-16;0;;1;Lombardia;0;;0;;no;no;
+2025-11-24;1;Mercitalia Shunting & Terminal;0;;0;;0;;no;no;
+2025-11-27;0;;1;Genova;0;;0;;no;no;
+2025-11-28;0;;1;Emilia Romagna;0;;0;;sì;sì;Usb, Flai Ts, Fi-si, Usi 1912, Adl Cobas, Clap, Confederazione Cobas, Sial Cobas, Cub, Usi, Usi Cit
+2025-12-01;0;;0;;0;;1;Catania;no;no;
+2025-12-12;0;;0;;0;;0;;sì;sì;Cgil
+2025-12-17;0;;0;;7;Vueling Airlines · Air France · Assohandlers · Ita Airways …;3;Roma · Brescia;no;no;
+2025-12-29;0;;0;;0;;1;Toscana;no;no;
+2026-01-07;0;;2;Emilia Romagna;0;;0;;no;no;
+2026-01-08;0;;1;Liguria;0;;1;Treviso;no;no;
+2026-01-09;0;;0;;3;Easyjet Airline Limited · Vueling Airlines · Assohandlers;5;Milano;no;no;
+2026-01-10;4;Aziende Del Settore · Rfi · Gruppo Fsi;0;;0;;0;;no;no;
+2026-01-12;0;;2;Lombardia;0;;0;;no;no;
+2026-01-30;1;Rail Cargo Carrier Italy;0;;0;;0;;no;no;
+2026-01-31;0;;0;;1;Easyjet Airline Limited;3;Verona · Brescia;no;no;
+2026-02-02;0;;1;Lombardia;0;;1;Brindisi;no;no;
+2026-02-05;0;;1;Rimini;0;;0;;no;no;
+2026-02-16;0;;0;;0;;2;Brescia;no;no;
+2026-02-26;0;;0;;3;Comparto Aereo · Easyjet Airline Limited · Ita Airways;0;;no;no;
+2026-02-28;2;Aziende Che Svolgono Attivita Ferroviaria;0;;0;;0;;no;no;
+2026-03-09;0;;0;;0;;0;;sì;sì;Cobas Lavoro Privato, Usb, Clap, Usi 1912, Slai Cobas Per Il Sindacato Di classe
+2026-03-11;1;Italo Ntv;0;;0;;0;;no;no;
+2026-03-13;0;;1;Livorno;0;;0;;no;no;
+2026-03-18;0;;0;;1;Easyjet Airline Limited;4;Milano · Brescia;no;no;
+2026-04-10;0;;0;;2;Enav · Techno Sky;5;Napoli · Milano · Roma;no;no;
+2026-04-11;2;Gruppo Fsi;0;;0;;0;;no;no;
+2026-04-14;0;;0;;0;;1;Brescia;no;no;
+2026-04-16;0;;0;;0;;1;Brescia;no;no;
+2026-04-23;0;;1;Reggio Calabria;0;;0;;no;no;
+2026-05-01;0;;0;;0;;0;;sì;sì;Usi Cit
+2026-05-05;0;;2;Milano · Firenze;0;;0;;no;no;
+2026-05-08;0;;0;;0;;1;Brescia;no;no;
+2026-05-11;0;;0;;1;Easyjet Airline Limited;6;Fiumicino · Napoli · Palermo · Roma …;no;no;
+2026-05-18;0;;0;;0;;0;;sì;sì;Usb
+2026-05-29;0;;0;;0;;0;;sì;sì;Usi Cit, Cub, Sgb, Adl Varese, Si Cobas
+2026-06-11;4;Mercitalia Shunting & Terminal · Aziende Che Svolgono Attivita Ferroviaria · Gruppo Fsi;1;Sicilia;0;;0;;no;no;
+2026-06-12;0;;0;;1;Airest Retail;0;;no;no;
+2026-06-13;0;;0;;2;Easyjet Airline Limited;2;Verona · Milano;no;no;
+2026-06-23;0;;2;Sardegna · Verona;0;;0;;no;no;
+2026-06-24;0;;0;;0;;1;Lamezia Terme;no;no;
+2026-06-26;0;;1;Piemonte;0;;0;;no;no;
+2026-07-05;0;;0;;3;Easyjet Airline Limited · Assohandlers;8;Catania · Varese · Fiumicino · Palermo …;no;no;
+2026-07-07;1;Mercitalia Shunting & Terminal;1;Sicilia;0;;0;;no;no;
+2026-07-09;1;Italo Ntv;0;;0;;0;;no;no;
+2026-07-12;0;;0;;1;Airest Retail;0;;no;no;
+2026-07-21;0;;0;;1;Easyjet Airline Limited;5;Varese · Napoli · Olbia · Alghero;no;no;
+2026-07-24;1;Aziende Che Svolgono Attivita Ferroviaria;1;Verona;0;;0;;no;no;
+2026-09-07;0;;1;Trentino Alto Adige;0;;0;;no;no;
+2026-09-08;4;Gruppo Fsi · Aziende Del Comparto Ferroviario Merci E Viaggiatori · Aziende Che Svolgono Attivita Ferroviaria;2;Verona · Piemonte;0;;0;;no;no;
+2026-09-11;0;;0;;1;Poste Air Cargo;0;;no;no;
+2026-09-12;0;;0;;1;Airest Retail;0;;no;no;
+2026-09-13;0;;0;;0;;9;Alghero · Firenze · Cagliari · Varese …;no;no;
+2026-09-21;0;;1;Emilia Romagna;0;;0;;no;no;
+2026-09-30;0;;0;;2;Enav · Techno Sky;7;Milano · Roma · Bari · Bologna …;no;no;
+2026-10-08;0;;1;Sicilia;0;;0;;no;no;
+2026-10-16;0;;0;;2;Poste Air Cargo · Easyjet Airline Limited;0;;no;no;
+2026-10-30;0;;0;;0;;1;Firenze;sì;sì;Usb, Adl Cobas, Clap, Confederazione Cobas, Sial Cobas, Cib Unicobas
+2026-11-06;0;;0;;0;;1;Bari;no;no;
+2026-11-20;0;;0;;0;;0;;sì;sì;Cib Unicobas, Clap, Confederazione Cobas, Sial Cobas, Cgil
+2026-11-21;3;Gruppo Fsi · Aziende Che Svolgono Attivita Ferroviaria;1;Verona;0;;0;;no;no;
+2026-11-22;0;;0;;0;;2;Varese;no;no;
+2026-12-04;0;;0;;0;;0;;sì;sì;Usi 1912, Cub, Sgb, Adl Varese, Si Cobas, Sbm, Sgc, Unicobas
+2026-12-14;0;;0;;0;;3;Pisa · Fiumicino;no;no;
+2026-12-15;0;;0;;0;;1;Bologna;no;no;
+2026-12-16;2;Italo Ntv;0;;0;;1;Bologna;no;no;
