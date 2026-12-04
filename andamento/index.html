@@ -29,13 +29,14 @@
     <p class="r-sub" id="sub">Giorni con almeno uno sciopero effettuato nel trasporto ferroviario e in quello aereo, per anno</p>
   </header>
 
-  <div class="seg" id="seg" role="group" aria-label="Tipo di sciopero"></div>
 
-  <figure class="r-chart" id="ln"></figure>
+  <figure class="r-chart" id="ln">
+    <div class="r-key" id="key" style="margin:0 0 6px"></div>
+  </figure>
 
 
   <footer class="r-foot">
-    <span>Fonte: Commissione di Garanzia Scioperi, calendario scioperi (dati liberati da onData)</span>
+    <span>Fonte: Commissione di Garanzia Scioperi, Relazione annuale 2026 e calendario scioperi (dati liberati da onData)</span>
     <span>Elaborazione Radar – QN</span>
   </footer>
 </main>
@@ -49,7 +50,11 @@
   var S = { treni: { lab: "Treni", col: "var(--blue)" }, aerei: { lab: "Aerei", col: "var(--grey-dark)" } };
   var mode = "tutti";
 
-  R.loadCSV("../data/giorni_sciopero_treni_aerei.csv").then(function (rows) {
+  Promise.all([R.loadCSV("../data/giorni_sciopero_treni_aerei.csv"), R.loadCSV("../data/relazione_cgsse_2024_2025.csv")]).then(function (res) {
+    var rows = res[0], uff = {};
+    // giornate ufficiali della Relazione annuale (tabella 2): prevalgono sulla stima dal calendario
+    res[1].forEach(function (r) { uff[r.settore + r.anno] = R.num(r.giornate); });
+    var A0 = 2024, A1 = 2025;   // anni coperti dalla relazione
     var n = function (x) { return R.num(x) || 0; };
     var anni = d3.range(2022, ULTIMO + 1);
 
@@ -62,7 +67,10 @@
           var v = (mode !== "loc" ? n(r[k + "_naz"]) : 0) + (mode !== "naz" ? n(r[k + "_loc"]) : 0);
           if (v) c[+r.data.slice(0, 4)]++;
         });
-        out[k] = anni.map(function (y) { return { y: y, v: c[y], parz: y === ULTIMO }; });
+        out[k] = anni.map(function (y) {
+          var u = uff[k + y];
+          return u != null ? { y: y, v: u, uff: true } : { y: y, v: c[y], uff: false, parz: y === ULTIMO };
+        });
       });
       return out;
     }
@@ -85,6 +93,9 @@
         "Un giorno conta una volta sola anche se gli scioperi sono più di uno, anche di poche ore o di una sola azienda. Uno sciopero di 24 ore a cavallo di due giorni è contato nel giorno in cui cade la maggior parte delle ore. Esclusi gli scioperi revocati e quelli generali.");
     }
     update();
+    d3.select("#key").html(
+      '<span><i class="sw" style="height:0;border-top:2.5px solid var(--ink-2);border-radius:0"></i>Dato ufficiale della Commissione</span>' +
+      '<span><i class="sw" style="height:0;border-top:2.5px dashed var(--ink-2);border-radius:0;width:16px"></i>Stima sul calendario pubblico degli scioperi</span>');
 
     var host = document.getElementById("ln");
     var tip = R.tooltip(host), clear = function () {};
@@ -122,17 +133,23 @@
       var all = [];
       ["aerei", "treni"].forEach(function (k) {
         var d = data[k], col = S[k].col;
-        var path = svg.append("path").datum(d).attr("d", line)
+        // tratto pieno dove i dati sono ufficiali, tratteggiato dove sono stime dal calendario
+        var xa = x(A0), xb = x(A1);
+        var cid = "c" + k + Math.random().toString(36).slice(2, 7);
+        var defs = svg.append("defs");
+        defs.append("clipPath").attr("id", cid + "in").append("rect").attr("x", xa).attr("y", 0).attr("width", xb - xa).attr("height", h);
+        var out = defs.append("clipPath").attr("id", cid + "out");
+        out.append("rect").attr("x", 0).attr("y", 0).attr("width", xa).attr("height", h);
+        out.append("rect").attr("x", xb).attr("y", 0).attr("width", W - xb).attr("height", h);
+        var gl = svg.append("g");
+        gl.append("path").datum(d).attr("d", line).attr("clip-path", "url(#" + cid + "out)")
+          .style("fill", "none").style("stroke", col).style("stroke-width", 2.5).style("stroke-dasharray", "5 4");
+        gl.append("path").datum(d).attr("d", line).attr("clip-path", "url(#" + cid + "in)")
           .style("fill", "none").style("stroke", col).style("stroke-width", 2.5);
-        if (phase === "pre" || phase === "play") {
-          var L = path.node().getTotalLength();
-          path.style("stroke-dasharray", L + " " + L).style("stroke-dashoffset", L);
-          if (phase === "play") path.transition().duration(750).ease(d3.easeCubicOut).style("stroke-dashoffset", 0)
-            .on("end", function () { d3.select(this).style("stroke-dasharray", null); });
-        }
+        R.enter(gl, phase, function (s) { s.style("opacity", 0); }, function (s) { s.style("opacity", 1); });
         var g = svg.append("g").selectAll("circle").data(d).join("circle")
           .attr("cx", function (p) { return x(p.y); }).attr("cy", function (p) { return y(p.v); }).attr("r", 4)
-          .style("fill", function (p) { return p.parz ? "var(--bg)" : col; }).style("stroke", col).style("stroke-width", 2);
+          .style("fill", function (p) { return p.uff ? col : "var(--bg)"; }).style("stroke", col).style("stroke-width", 2);
         R.enter(g, phase, function (s) { s.style("opacity", 0); }, function (s) { s.style("opacity", 1); }, 300);
 
         // valori sul primo e sull'ultimo punto, etichetta diretta a destra
@@ -165,7 +182,8 @@
           var t = data.treni.find(function (d) { return d.y === yr; }), a = data.aerei.find(function (d) { return d.y === yr; });
           tip.show(R.tipHTML({ title: String(yr) + (yr === ULTIMO ? " (fino al 3 dicembre)" : ""),
             rows: [["Treni", f0(t.v) + " giorni"], ["Aerei", f0(a.v) + " giorni"]],
-            note: "Giorni con almeno uno sciopero" + ETI[mode] }), x(yr), Math.min(y(t.v), y(a.v)));
+            note: t.uff ? "Giornate interessate da scioperi, Relazione annuale della Commissione"
+              : "Stima Radar sul calendario pubblico della Commissione, che non registra tutti gli scioperi" }), x(yr), Math.min(y(t.v), y(a.v)));
         })
         .on("pointerleave", function (e) { if (e.pointerType === "mouse") { tip.hide(); clear(); } });
       clear = function () { cross.style("opacity", 0); };

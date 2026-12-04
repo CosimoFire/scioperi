@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gli scioperi del 2025 nei giorni della settimana – Radar QN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,700&display=swap">
+<link rel="stylesheet" href="../assets/radar.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="../assets/radar.js"></script>
+<style>
+  .seg { display: inline-flex; gap: 2px; padding: 2px; margin: 4px 0 2px; border-radius: 6px; background: var(--rule); }
+  .seg button { font: 500 13px/1 var(--sans); color: var(--ink-2); background: transparent; border: 0; border-radius: 4px;
+    padding: 8px 14px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--bg); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .seg button:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+  .wk-day { font: 500 13px/1 var(--sans); fill: var(--ink); }
+  .wk-val { font: 600 13px/1 var(--sans); fill: var(--ink); font-variant-numeric: tabular-nums; }
+  .wk-bar { cursor: pointer; }
+</style>
+</head>
+<body>
+<main class="radar">
+  <header>
+    <h1 class="r-title" id="title">Gli scioperi del 2025 nei giorni della settimana</h1>
+    <p class="r-sub" id="sub">Scioperi effettuati nel 2025, per giorno di inizio</p>
+  </header>
+
+  <div class="seg" id="seg" role="group" aria-label="Tipo di sciopero"></div>
+
+  <div class="r-big" id="big" aria-hidden="true">
+    <span class="r-big__num" id="big-num">&nbsp;</span>
+    <span class="r-big__label" id="big-label"></span>
+  </div>
+
+  <figure class="r-chart" id="wk"></figure>
+
+  <footer class="r-foot">
+    <span>Fonte: Commissione di Garanzia Scioperi, calendario scioperi (dati liberati da onData). Stima sul calendario pubblico</span>
+    <span>Elaborazione Radar – QN</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var R = Radar, fmt = R.fmt, f0 = function (v) { return fmt(v, 0); };
+  var MODI = { tutti: "Tutti", nazionali: "Nazionali", trasporti: "Trasporti", treni: "Treni" };
+  var SUB = {
+    tutti: "Scioperi effettuati nel 2025, per giorno di inizio",
+    nazionali: "Scioperi nazionali effettuati nel 2025, per giorno di inizio",
+    trasporti: "Scioperi effettuati nei trasporti nel 2025, per giorno di inizio",
+    treni: "Scioperi dei treni effettuati nel 2025, per giorno di inizio"
+  };
+  var LAB = { tutti: "degli scioperi è cominciato di venerdì",
+    nazionali: "degli scioperi nazionali è cominciato di venerdì",
+    trasporti: "degli scioperi dei trasporti è cominciato di venerdì",
+    treni: "degli scioperi dei treni è cominciato di venerdì" };
+  var QS = new URLSearchParams(location.search);
+  if (QS.has("statico")) { var sg = document.getElementById("seg"); if (sg) sg.style.display = "none"; }
+  var mode = MODI[QS.get("modo")] ? QS.get("modo") : "tutti";
+
+  R.loadCSV("../data/scioperi_settimana_2025.csv").then(function (rows) {
+    var data = rows.map(function (r) {
+      return { g: r.giorno, tutti: R.num(r.tutti), nazionali: R.num(r.nazionali), trasporti: R.num(r.trasporti), treni: R.num(r.treni) };
+    });
+    var TOP = "Venerdì";
+
+    var seg = d3.select("#seg");
+    seg.selectAll("button").data(Object.keys(MODI)).join("button").attr("type", "button")
+      .text(function (k) { return MODI[k]; })
+      .attr("aria-pressed", function (k) { return k === mode; })
+      .on("click", function (e, k) {
+        if (k === mode) return;
+        mode = k;
+        seg.selectAll("button").attr("aria-pressed", function (j) { return j === mode; });
+        updateText(true); tip.hide(); if (redraw) redraw();
+      });
+
+    var bigNum = d3.select("#big-num"), shown = 0;
+    var share = function () {
+      var t = d3.sum(data, function (d) { return d[mode]; });
+      return 100 * data.find(function (d) { return d.g === TOP; })[mode] / t;
+    };
+    var pf = function (v) { return fmt(v, 0) + "%"; };
+    function updateText(anim) {
+      d3.select("#sub").text(SUB[mode]);
+      var tot = d3.sum(data, function (d) { return d[mode]; });
+      d3.select("#big-label").text(LAB[mode] + " (" + f0(data.find(function (d) { return d.g === TOP; })[mode]) + " su " + f0(tot) + ")");
+      var target = share();
+      if (anim && !R.reduced) {
+        var from = shown;
+        bigNum.interrupt().transition().duration(500).tween("text", function () {
+          var i = d3.interpolateNumber(from, target), node = this;
+          return function (t) { node.textContent = pf(i(t)); };
+        });
+      } else bigNum.text(pf(target));
+      shown = target;
+    }
+    if (R.reduced) updateText(false);
+    else {
+      updateText(false); bigNum.text(pf(0)); shown = 0;
+      R.onFirstView(document.getElementById("big"), function () { updateText(true); });
+    }
+
+    var host = document.getElementById("wk");
+    var tip = R.tooltip(host), clear = function () {};
+    R.dismissOutside(host, function () { tip.hide(); clear(); });
+    var lastW = 0, redraw = null;
+
+    function draw(W, phase) {
+      lastW = W;
+      d3.select(host).select("svg").remove();
+      var narrow = R.isNarrow(W);
+      var labW = narrow ? 82 : 96, valW = 40, barH = narrow ? 26 : 30, gap = 10;
+      var H = data.length * (barH + gap) - gap;
+      var x = d3.scaleLinear().domain([0, d3.max(data, function (d) { return d[mode]; }) || 1]).range([0, W - labW - valW]);
+      var tot = d3.sum(data, function (d) { return d[mode]; });
+
+      var svg = d3.select(host).append("svg").attr("width", W).attr("height", H).attr("role", "img")
+        .attr("aria-label", SUB[mode] + ": " + data.map(function (d) { return d.g + " " + d[mode]; }).join(", "));
+      svg.append("title").text(SUB[mode]);
+
+      var g = svg.selectAll("g.row").data(data).join("g").attr("class", "row")
+        .attr("transform", function (d, i) { return "translate(0," + i * (barH + gap) + ")"; });
+      g.append("text").attr("class", "wk-day").attr("x", 0).attr("y", barH / 2 + 5)
+        .text(function (d) { return narrow ? d.g.slice(0, 3) : d.g; });
+
+      var bars = g.append("path").attr("class", "wk-bar")
+        .style("fill", function (d) { return d.g === TOP ? "var(--red)" : "var(--blue)"; });
+      var vals = g.append("text").attr("class", "wk-val").attr("y", barH / 2 + 5).text(function (d) { return f0(d[mode]); });
+      R.enter(bars, phase,
+        function (s) { s.attr("d", function () { return R.barPathH(labW, 0, 0, barH, 2); }); },
+        function (s) { s.attr("d", function (d) { return R.barPathH(labW, 0, Math.max(0.5, x(d[mode])), barH, 2); }); });
+      R.enter(vals, phase,
+        function (s) { s.attr("x", labW + 6).style("opacity", 0); },
+        function (s) { s.attr("x", function (d) { return labW + x(d[mode]) + 6; }).style("opacity", 1); });
+
+      function show(e, d) {
+        bars.style("opacity", function (o) { return o === d ? 1 : 0.28; });
+        var p = d3.pointer(e, host);
+        tip.show(R.tipHTML({ title: d.g, value: f0(d[mode]), unit: "scioperi",
+          rows: [["Quota sul totale", fmt(100 * d[mode] / tot, 1) + "%"]] }), p[0], p[1]);
+      }
+      clear = function () { bars.style("opacity", 1); };
+      bars.on("pointerenter pointerdown", show).on("pointerleave", function (e) {
+        if (e.pointerType === "mouse") { tip.hide(); clear(); }
+      });
+    }
+    R.responsive(host, draw);
+    redraw = function () { if (lastW) draw(lastW, "static"); };
+  }).catch(function (err) { R.fail(document.getElementById("wk"), err); });
+})();
+</script>
+</body>
+</html>

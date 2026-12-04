@@ -1,6 +1,8 @@
 """Funzioni comuni: unione dei file CGSSE, regola sulle revoche, giorni di sciopero.
 
 Regole (dichiarate anche nelle note delle dataviz):
+- Revoca anche quando la descrizione (modalita) dice che lo sciopero è stato revocato
+  o precettato con ordinanza, anche se il campo revocato è falso.
 - Unione: i due file di onData si sovrappongono e contengono la stessa scheda più volte.
   Una scheda (dettagli_link) è REVOCATA se risulta revocata in almeno una delle copie:
   la revoca è uno stato successivo alla proclamazione e non torna indietro.
@@ -27,6 +29,8 @@ def unisci():
         lambda s: ', '.join(dict.fromkeys(x.strip() for v in s.dropna() for x in v.split(','))))
     d = c.drop_duplicates('dettagli_link', keep='last').copy()
     d['revocato'] = d.dettagli_link.map(rev)
+    # scioperi annullati per ordinanza (precettazione) ma non segnati come revocati nel calendario
+    d['revocato'] = d.revocato | d.modalita.fillna('').str.lower().str.contains(r'revocat|precettazion')
     d['settore'] = d.dettagli_link.map(sett)
     d['s'] = pd.to_datetime(d.data_dal_iso.fillna(d.data_iso).fillna(d.data_sort))
     d['e'] = pd.to_datetime(d.data_al_iso.fillna(d.data_iso).fillna(d.data_sort))

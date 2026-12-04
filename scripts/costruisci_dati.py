@@ -56,3 +56,32 @@ for day in sorted(set(x.g) | set(pd.to_datetime(gen.data))):
     out.append(o)
 pd.DataFrame(out).to_csv(BASE / 'data' / 'giorni_sciopero_treni_aerei.csv', sep=';', index=False)
 print('ok', len(d), 'schede;', len(gen), 'giornate generali;', len(out), 'giorni nel calendario')
+
+# ---- Giorni di sciopero per giorno della settimana (fino a OGGI) ----
+from comune import OGGI
+GG = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica']
+cal = pd.DataFrame(out)
+cal['dt'] = pd.to_datetime(cal.data)
+cal = cal[cal.dt <= OGGI]
+serie = {
+    'treni': cal[(cal.treni_naz + cal.treni_loc) > 0].dt,
+    'aerei': cal[(cal.aerei_naz + cal.aerei_loc) > 0].dt,
+    'generali': pd.to_datetime(gen.data)[pd.to_datetime(gen.data) <= OGGI],
+}
+tot_gg = pd.Series(pd.date_range('2022-01-01', OGGI)).dt.dayofweek.value_counts()
+w = pd.DataFrame({'giorno': GG, 'giorni_calendario': [tot_gg[i] for i in range(7)]})
+for k, s in serie.items():
+    w[k] = [int((s.dt.dayofweek == i).sum()) for i in range(7)]
+w.to_csv(BASE / 'data' / 'giorni_settimana.csv', sep=';', index=False)
+print(w.to_string(index=False))
+
+# ---- Scioperi del 2025 per giorno di inizio ----
+y = ef[ef.s.dt.year == 2025]
+tr = y.settore.str.contains('Trasport', na=False)
+grp = {'tutti': y, 'nazionali': y[y.naz], 'trasporti': y[tr],
+       'treni': y[y.settore.str.contains('Trasporto ferroviario', na=False)]}
+w5 = pd.DataFrame({'giorno': GG})
+for k, s in grp.items():
+    w5[k] = [int((s.s.dt.dayofweek == i).sum()) for i in range(7)]
+w5.to_csv(BASE / 'data' / 'scioperi_settimana_2025.csv', sep=';', index=False)
+print(w5.to_string(index=False))
